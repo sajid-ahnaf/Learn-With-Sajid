@@ -1,0 +1,24 @@
+# Prerender.io configuration
+/*
+  X-Prerender-Token: ZcOAgzDR6aETBApnPuRr
+  
+# Cache control for static assets
+/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Cache control for images
+*.jpg
+  Cache-Control: public, max-age=31536000
+*.png
+  Cache-Control: public, max-age=31536000
+*.webp
+  Cache-Control: public, max-age=31536000
+*.svg
+  Cache-Control: public, max-age=31536000
+
+# Security headers
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

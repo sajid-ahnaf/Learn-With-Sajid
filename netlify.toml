@@ -1,0 +1,80 @@
+[build]
+  publish = "dist"
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "18"
+
+# Prerender.io configuration
+    
+    # Routes to prerender
+    routes = [
+      "/",
+      "/blog",
+      "/blog/*"
+    ]
+    
+    # User agents that should get prerendered content
+    crawlerUserAgents = [
+      "googlebot",
+      "bingbot",
+      "slurp",
+      "duckduckbot",
+      "baiduspider",
+      "yandexbot",
+      "facebookexternalhit",
+      "twitterbot",
+      "rogerbot",
+      "linkedinbot",
+      "embedly",
+      "quora link preview",
+      "showyoubot",
+      "outbrain",
+      "pinterest",
+      "developers.google.com/+/web/snippet",
+      "slackbot",
+      "vkshare",
+      "w3c_validator",
+      "redditbot",
+      "applebot",
+      "whatsapp",
+      "flipboard",
+      "tumblr",
+      "bitlybot",
+      "skypeuripreview",
+      "nuzzel",
+      "discordbot"
+    ]
+
+# Headers for better SEO and social sharing
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Specific headers for blog posts to help with social sharing
+[[headers]]
+  for = "/blog/*"
+  [headers.values]
+    Cache-Control = "public, max-age=300"
+    X-Robots-Tag = "index, follow"
+
+# Cache static assets
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Redirects for SPA
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  conditions = {Role = ["prerender"]}
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
